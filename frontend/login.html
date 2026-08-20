@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Connector | Sign In</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --bg: #050505;
+    --card: #101010;
+    --input: #0b0b0b;
+    --border: #242424;
+    --text: #ffffff;
+    --muted: #858585;
+    --accent: #00e676;
+    --accent-hover: #00c965;
+
+}
+
+body.light {
+
+    --bg: #f4f6f4;
+    --card: #ffffff;
+    --input: #f8faf8;
+    --border: #dedede;
+    --text: #111111;
+    --muted: #707570;
+    --accent: #00a94f;
+    --accent-hover: #008e42;
+
+}
+
+body {
+
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
+}
+
+.topbar {
+
+    position: fixed;
+    top: 20px;
+    right: 22px;
+    z-index: 10;
+
+}
+
+.theme-button {
+
+    height: 38px;
+    padding: 0 15px;
+
+    border-radius: 20px;
+    border: 1px solid var(--border);
+
+    background: var(--card);
+    color: var(--text);
+
+    cursor: pointer;
+    font-size: 11px;
+
+    transition: 0.25s;
+
+}
+
+.theme-button:hover {
+    border-color: var(--accent);
+}
+
+.main {
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+.login-container {
+
+    width: 390px;
+    max-width: 100%;
+
+}
+
+.brand {
+
+    text-align: center;
+    margin-bottom: 25px;
+
+}
+
+.logo {
+
+    width: 52px;
+    height: 52px;
+
+    margin: auto;
+
+    border-radius: 16px;
+
+    background: var(--accent);
+    color: #001408;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+    font-weight: 900;
+
+}
+
+.app-name {
+
+    margin-top: 11px;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+
+}
+
+.login-card {
+
+    width: 100%;
+
+    padding: 31px;
+
+    border-radius: 24px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,0.35);
+
+}
+
+.card-header {
+    margin-bottom: 23px;
+}
+
+.small-title {
+
+    color: var(--accent);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.card-header h1 {
+
+    font-size: 29px;
+
+    letter-spacing: -1.2px;
+
+    margin-top: 7px;
+
+}
+
+.card-header p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    margin-top: 6px;
+
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    margin-bottom: 7px;
+
+}
+
+.input-container {
+
+    width: 100%;
+    height: 49px;
+
+    border-radius: 12px;
+
+    background: var(--input);
+
+    border: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 13px;
+
+    transition: 0.25s;
+
+}
+
+.input-container:focus-within {
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(0,230,118,0.06);
+
+}
+
+.input-icon {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-right: 10px;
+
+}
+
+.input-container input {
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text);
+
+    font-size: 12px;
+
+}
+
+.input-container input::placeholder {
+    color: #5f5f5f;
+}
+
+.password-button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+}
+
+.options {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 8px 0 19px;
+
+    font-size: 10px;
+
+}
+
+.remember {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--muted);
+
+}
+
+.remember input {
+    accent-color: var(--accent);
+}
+
+.forgot {
+
+    color: var(--accent);
+
+    text-decoration: none;
+
+}
+
+.login-button {
+
+    width: 100%;
+    height: 50px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--accent);
+
+    color: #001408;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 0 17px;
+
+    transition: 0.25s;
+
+}
+
+.login-button:hover {
+
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+
+}
+
+.login-arrow {
+    font-size: 18px;
+}
+
+#message {
+
+    min-height: 14px;
+
+    margin-top: 8px;
+
+    text-align: center;
+
+    color: var(--accent);
+
+    font-size: 10px;
+
+}
+
+.divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 19px 0;
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+}
+
+.divider::before,
+.divider::after {
+
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--border);
+
+}
+
+.google-button {
+
+    width: 100%;
+    height: 46px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--border);
+
+    background: var(--input);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    transition: 0.25s;
+
+}
+
+.google-button:hover {
+    border-color: var(--accent);
+}
+
+.google-icon {
+
+    font-size: 16px;
+    font-weight: 800;
+
+}
+
+.create-account {
+
+    width: 100%;
+    height: 45px;
+
+    margin-top: 10px;
+
+    border-radius: 12px;
+
+    border: 1px solid var(--border);
+
+    background: transparent;
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    transition: 0.25s;
+
+}
+
+.create-account:hover {
+
+    border-color: var(--accent);
+
+    color: var(--accent);
+
+}
+
+.footer {
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+}
+
+.footer span {
+    color: var(--accent);
+}
+
+@media(max-width:430px) {
+
+    .main {
+        padding: 15px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .topbar {
+
+        top: 12px;
+        right: 12px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="topbar">
+
+    <button
+        class="theme-button"
+        id="themeButton">
+
+        ☀ Light
+
+    </button>
+
+</div>
+
+
+<main class="main">
+
+    <div class="login-container">
+
+
+        <div class="brand">
+
+            <div class="logo">
+                C
+            </div>
+
+            <div class="app-name">
+                Connector
+            </div>
+
+        </div>
+
+
+        <section class="login-card">
+
+
+            <div class="card-header">
+
+                <div class="small-title">
+                    WELCOME BACK
+                </div>
+
+                <h1>
+                    Sign in to chat.
+                </h1>
+
+                <p>
+                    Connect with your people and continue
+                    your conversations.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+
+                <!-- EMAIL -->
+
+                <div class="field">
+
+                    <label>
+                        EMAIL
+                    </label>
+
+                    <div class="input-container">
+
+                        <span class="input-icon">
+                            @
+                        </span>
+
+                        <input
+                            type="email"
+                            id="username"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="field">
+
+                    <label>
+                        PASSWORD
+                    </label>
+
+                    <div class="input-container">
+
+                        <span class="input-icon">
+                            ●
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-button"
+                            id="passwordButton">
+
+                            ◉
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div class="options">
+
+                    <label class="remember">
+
+                        <input type="checkbox">
+
+                        Remember me
+
+                    </label>
+
+
+                    <a
+                        href="#"
+                        class="forgot">
+
+                        Forgot password?
+
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    <span>
+                        Sign In
+                    </span>
+
+                    <span class="login-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <div id="message"></div>
+
+
+            </form>
+
+
+            <div class="divider">
+                OR
+            </div>
+
+
+            <button
+                class="google-button"
+                id="googleButton">
+
+                <span class="google-icon">
+                    G
+                </span>
+
+                Continue with Google
+
+            </button>
+
+
+            <a href="create-account.html">
+
+                <button
+                    type="button"
+                    class="create-account"
+                    id="createAccount">
+
+                    Create a new account
+
+                </button>
+
+            </a>
+
+
+            <div class="footer">
+
+                Simple connection.
+                <span>Better conversations.</span>
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+<script>
+
+
+/* =========================================
+   THEME
+========================================= */
+
+const themeButton =
+    document.getElementById(
+        "themeButton"
+    );
+
+
+const savedTheme =
+    localStorage.getItem(
+        "connectorTheme"
+    );
+
+
+if (savedTheme === "light") {
+
+    document.body.classList.add(
+        "light"
+    );
+
+    themeButton.textContent =
+        "☾ Dark";
+
+}
+
+
+themeButton.addEventListener(
+    "click",
+    function () {
+
+        document.body.classList.toggle(
+            "light"
+        );
+
+
+        if (
+            document.body.classList.contains(
+                "light"
+            )
+        ) {
+
+            themeButton.textContent =
+                "☾ Dark";
+
+            localStorage.setItem(
+                "connectorTheme",
+                "light"
+            );
+
+        } else {
+
+            themeButton.textContent =
+                "☀ Light";
+
+            localStorage.setItem(
+                "connectorTheme",
+                "dark"
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   SHOW / HIDE PASSWORD
+========================================= */
+
+const passwordButton =
+    document.getElementById(
+        "passwordButton"
+    );
+
+
+const password =
+    document.getElementById(
+        "password"
+    );
+
+
+passwordButton.addEventListener(
+    "click",
+    function () {
+
+        if (
+            password.type ===
+            "password"
+        ) {
+
+            password.type = "text";
+
+            passwordButton.textContent =
+                "◎";
+
+        } else {
+
+            password.type = "password";
+
+            passwordButton.textContent =
+                "◉";
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   LOGIN
+   FRONTEND → JAVA SERVER → MYSQL
+========================================= */
+
+const loginForm =
+    document.getElementById(
+        "loginForm"
+    );
+
+
+loginForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document.getElementById(
+                "username"
+            ).value.trim();
+
+
+        const passwordValue =
+            document.getElementById(
+                "password"
+            ).value;
+
+
+        const message =
+            document.getElementById(
+                "message"
+            );
+
+
+        /*
+         * Check empty fields
+         */
+
+        if (!email || !passwordValue) {
+
+            message.style.color =
+                "#e05a5a";
+
+            message.textContent =
+                "Please enter email and password.";
+
+            return;
+
+        }
+
+
+        message.style.color =
+            "var(--accent)";
+
+        message.textContent =
+            "Signing in...";
+
+
+        try {
+
+
+            /*
+             * Send login details
+             * to Java server
+             */
+
+            const response =
+                await fetch(
+                    "http://localhost:8080/login",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+
+                        },
+
+                        body:
+                            new URLSearchParams({
+
+                                email:
+                                    email,
+
+                                password:
+                                    passwordValue
+
+                            })
+
+                    }
+                );
+
+
+            /*
+             * Get response
+             * from Java server
+             */
+
+            const result =
+                await response.text();
+
+
+            /*
+             * LOGIN SUCCESS
+             */
+
+            if (response.ok) {
+
+                message.style.color =
+                    "var(--accent)";
+
+                message.textContent =
+                    "Login successful!";
+
+
+                /*
+                 * Open portal
+                 */
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            "portal.html";
+
+                    },
+                    700
+                );
+
+
+            }
+
+
+            /*
+             * LOGIN FAILED
+             */
+
+            else {
+
+                message.style.color =
+                    "#e05a5a";
+
+                message.textContent =
+                    result;
+
+            }
+
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "Login Error:",
+                error
+            );
+
+
+            message.style.color =
+                "#e05a5a";
+
+            message.textContent =
+                "Cannot connect to server.";
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   GOOGLE LOGIN
+========================================= */
+
+document
+    .getElementById("googleButton")
+    .addEventListener(
+        "click",
+        function() {
+
+            alert(
+                "Google authentication will be connected later."
+            );
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

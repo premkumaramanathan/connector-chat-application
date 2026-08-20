@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Connector | Chat</title>
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --bg: #f4f6f8;
+    --panel: #ffffff;
+    --panel-2: #f8f9fb;
+
+    --text: #15171a;
+    --muted: #73777d;
+
+    --border: #e7e9ec;
+
+    --primary: #111111;
+    --primary-text: #ffffff;
+
+    --bubble-me: #111111;
+    --bubble-me-text: #ffffff;
+
+    --bubble-other: #f0f1f3;
+    --bubble-other-text: #16181b;
+
+    --online: #22c55e;
+
+    --danger: #ef4444;
+
+    --shadow:
+        0 20px 60px rgba(0,0,0,.08);
+
+    --radius: 18px;
+}
+
+
+body.dark {
+
+    --bg: #0b0c0f;
+    --panel: #111318;
+    --panel-2: #17191f;
+
+    --text: #f5f5f5;
+    --muted: #9297a1;
+
+    --border: #24272e;
+
+    --primary: #ffffff;
+    --primary-text: #000000;
+
+    --bubble-me: #ffffff;
+    --bubble-me-text: #000000;
+
+    --bubble-other: #1b1e24;
+    --bubble-other-text: #f4f4f4;
+
+    --shadow:
+        0 25px 80px rgba(0,0,0,.45);
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    overflow: hidden;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+
+/* =========================================================
+   MAIN APP
+========================================================= */
+
+.app {
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+
+    background: var(--panel);
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    width: 330px;
+
+    min-width: 330px;
+
+    height: 100vh;
+
+    background: var(--panel);
+
+    border-right:
+        1px solid var(--border);
+
+    display: flex;
+
+    flex-direction: column;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+/* =========================================================
+   PROFILE HEADER
+========================================================= */
+
+.profile-header {
+
+    height: 78px;
+
+    padding:
+        0 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.profile-avatar {
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #111,
+            #555
+        );
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+
+.profile-details {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.profile-details h3 {
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.profile-details span {
+
+    font-size: 12px;
+
+    color: var(--online);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 2px;
+}
+
+
+.profile-details span::before {
+
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--online);
+}
+
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.header-actions {
+
+    display: flex;
+
+    gap: 6px;
+}
+
+
+.icon-btn {
+
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: .2s;
+}
+
+
+.icon-btn:hover {
+
+    background: var(--panel-2);
+
+    color: var(--text);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-wrapper {
+
+    padding: 15px 15px 10px;
+}
+
+
+.search-box {
+
+    height: 43px;
+
+    border:
+        1px solid var(--border);
+
+    background: var(--panel-2);
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 13px;
+
+    gap: 9px;
+
+    transition: .2s;
+}
+
+
+.search-box:focus-within {
+
+    border-color: var(--text);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(128,128,128,.08);
+}
+
+
+.search-icon {
+
+    font-size: 15px;
+
+    color: var(--muted);
+}
+
+
+.search-box input {
+
+    flex: 1;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    color: var(--text);
+
+    font-size: 13px;
+}
+
+
+.search-box input::placeholder {
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   ONLINE HEADER
+========================================================= */
+
+.online-header {
+
+    padding:
+        15px 18px 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+.online-title {
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: var(--muted);
+}
+
+
+.online-count {
+
+    min-width: 23px;
+    height: 23px;
+
+    border-radius: 8px;
+
+    background: var(--panel-2);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   USER LIST
+========================================================= */
+
+.user-list {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding:
+        4px 10px 110px;
+}
+
+
+.user-list::-webkit-scrollbar,
+.messages::-webkit-scrollbar {
+
+    width: 5px;
+}
+
+
+.user-list::-webkit-scrollbar-thumb,
+.messages::-webkit-scrollbar-thumb {
+
+    background: #8883;
+
+    border-radius: 20px;
+}
+
+
+.user {
+
+    width: 100%;
+
+    min-height: 68px;
+
+    padding:
+        9px 10px;
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        transform .2s;
+}
+
+
+.user:hover {
+
+    background: var(--panel-2);
+
+    transform: translateX(2px);
+}
+
+
+.user-avatar {
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #222,
+            #777
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+
+.user-avatar::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -1px;
+    bottom: 1px;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--online);
+
+    border:
+        2px solid var(--panel);
+}
+
+
+.user-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.user-name {
+
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+.user-status {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: var(--online);
+
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   JOIN BUTTON
+========================================================= */
+
+.join-section {
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 15px;
+
+    background:
+        linear-gradient(
+            to top,
+            var(--panel) 75%,
+            transparent
+        );
+}
+
+
+.join-btn {
+
+    width: 100%;
+
+    height: 50px;
+
+    border: 0;
+
+    border-radius: 14px;
+
+    background: var(--primary);
+
+    color: var(--primary-text);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.12);
+
+    transition:
+        transform .2s,
+        box-shadow .2s,
+        background .2s;
+}
+
+
+.join-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.18);
+}
+
+
+.join-btn:active {
+
+    transform: scale(.98);
+}
+
+
+.join-btn.leave {
+
+    background: var(--danger);
+
+    color: white;
+}
+
+
+/* =========================================================
+   CHAT AREA
+========================================================= */
+
+.chat-area {
+
+    flex: 1;
+
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--bg);
+}
+
+
+/* =========================================================
+   CHAT HEADER
+========================================================= */
+
+.chat-header {
+
+    height: 78px;
+
+    padding:
+        0 25px;
+
+    background: var(--panel);
+
+    border-bottom:
+        1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+.room-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+
+.room-avatar {
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 14px;
+
+    background: var(--primary);
+
+    color: var(--primary-text);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+
+    font-weight: 800;
+}
+
+
+.room-name {
+
+    font-size: 15px;
+
+    font-weight: 750;
+}
+
+
+.room-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-top: 3px;
+}
+
+
+.status-dot {
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--muted);
+}
+
+
+.status-dot.online {
+
+    background: var(--online);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(34,197,94,.12);
+}
+
+
+/* =========================================================
+   MESSAGE AREA
+========================================================= */
+
+.messages {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding:
+        28px
+        5%
+        25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(128,128,128,.06),
+            transparent 45%
+        );
+}
+
+
+/* =========================================================
+   WELCOME
+========================================================= */
+
+.welcome {
+
+    margin: auto;
+
+    text-align: center;
+
+    max-width: 400px;
+
+    animation:
+        fadeUp .5s ease;
+}
+
+
+.welcome-icon {
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 22px;
+
+    background: var(--primary);
+
+    color: var(--primary-text);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    margin: 0 auto 18px;
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+.welcome h2 {
+
+    font-size: 21px;
+
+    margin-bottom: 8px;
+}
+
+
+.welcome p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   MESSAGE ROW
+========================================================= */
+
+.message-row {
+
+    width: 100%;
+
+    display: flex;
+
+    animation:
+        messageIn .25s ease;
+}
+
+
+.message-row.left {
+
+    justify-content: flex-start;
+}
+
+
+.message-row.right {
+
+    justify-content: flex-end;
+}
+
+
+/* =========================================================
+   MESSAGE BUBBLE
+========================================================= */
+
+.message-bubble {
+
+    max-width: min(600px, 70%);
+
+    padding:
+        10px 13px 8px;
+
+    border-radius: 16px;
+
+    position: relative;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,.04);
+}
+
+
+.message-row.left
+.message-bubble {
+
+    background: var(--bubble-other);
+
+    color: var(--bubble-other-text);
+
+    border-bottom-left-radius: 5px;
+}
+
+
+.message-row.right
+.message-bubble {
+
+    background: var(--bubble-me);
+
+    color: var(--bubble-me-text);
+
+    border-bottom-right-radius: 5px;
+}
+
+
+.sender {
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    opacity: .65;
+
+    margin-bottom: 3px;
+}
+
+
+.message-text {
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+
+.message-meta {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 5px;
+
+    font-size: 9px;
+
+    opacity: .55;
+}
+
+
+/* =========================================================
+   SYSTEM MESSAGE
+========================================================= */
+
+.system-message {
+
+    align-self: center;
+
+    padding:
+        6px 12px;
+
+    border-radius: 20px;
+
+    background: var(--panel);
+
+    border:
+        1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin: 8px 0;
+}
+
+
+/* =========================================================
+   TYPING
+========================================================= */
+
+.typing {
+
+    display: none;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding:
+        0 28px 8px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+.typing.show {
+
+    display: flex;
+}
+
+
+.typing-dots {
+
+    display: flex;
+
+    gap: 3px;
+}
+
+
+.typing-dots span {
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: var(--muted);
+
+    animation:
+        typing 1.2s infinite;
+}
+
+
+.typing-dots span:nth-child(2) {
+
+    animation-delay: .15s;
+}
+
+
+.typing-dots span:nth-child(3) {
+
+    animation-delay: .3s;
+}
+
+
+/* =========================================================
+   MESSAGE COMPOSER
+========================================================= */
+
+.composer {
+
+    padding:
+        13px 25px 18px;
+
+    background: var(--panel);
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.composer-inner {
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    min-height: 53px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding:
+        6px 7px 6px 12px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 17px;
+
+    background: var(--panel-2);
+
+    transition: .2s;
+}
+
+
+.composer-inner:focus-within {
+
+    border-color: var(--text);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(128,128,128,.07);
+}
+
+
+.composer-icon {
+
+    width: 35px;
+    height: 35px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+
+    transition: .2s;
+}
+
+
+.composer-icon:hover {
+
+    background: var(--panel);
+
+    color: var(--text);
+}
+
+
+.message-input {
+
+    flex: 1;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    min-width: 0;
+}
+
+
+.message-input::placeholder {
+
+    color: var(--muted);
+}
+
+
+.send-btn {
+
+    width: 42px;
+    height: 42px;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    background: var(--primary);
+
+    color: var(--primary-text);
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: .2s;
+}
+
+
+.send-btn:hover {
+
+    transform: scale(1.05);
+}
+
+
+.send-btn:disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .sidebar {
+
+        width: 280px;
+
+        min-width: 280px;
+    }
+
+    .messages {
+
+        padding:
+            20px 15px;
+    }
+
+    .composer {
+
+        padding:
+            10px;
+    }
+
+    .chat-header {
+
+        padding:
+            0 15px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .sidebar {
+
+        width: 72px;
+
+        min-width: 72px;
+    }
+
+
+    .profile-details,
+    .search-wrapper,
+    .online-title,
+    .online-count,
+    .user-info,
+    .header-actions {
+
+        display: none;
+    }
+
+
+    .profile-header {
+
+        justify-content: center;
+
+        padding: 0;
+    }
+
+
+    .header-actions {
+
+        display: none;
+    }
+
+
+    .user {
+
+        justify-content: center;
+
+        padding: 8px;
+    }
+
+
+    .user-avatar {
+
+        width: 43px;
+        height: 43px;
+    }
+
+
+    .join-section {
+
+        padding: 8px;
+    }
+
+
+    .join-btn {
+
+        font-size: 0;
+
+        width: 56px;
+
+        margin: auto;
+    }
+
+
+    .join-btn::before {
+
+        content: "↗";
+
+        font-size: 19px;
+    }
+
+
+    .room-name {
+
+        font-size: 14px;
+    }
+
+
+    .message-bubble {
+
+        max-width: 82%;
+    }
+
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes messageIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(7px)
+            scale(.98);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes typing {
+
+    0%, 60%, 100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    30% {
+
+        transform:
+            translateY(-4px);
+
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- =====================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+
+
+    <div class="profile-header">
+
+        <div
+            class="profile-avatar"
+            id="profileAvatar">
+
+            P
+
+        </div>
+
+
+        <div class="profile-details">
+
+            <h3 id="myUsername">
+                Prem
+            </h3>
+
+            <span>
+                Online
+            </span>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                class="icon-btn"
+                onclick="toggleTheme()"
+                title="Change theme">
+
+                ☀
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SEARCH -->
+
+    <div class="search-wrapper">
+
+        <div class="search-box">
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+            <input
+                type="text"
+                id="searchUser"
+                placeholder="Search users..."
+                oninput="searchUsers()">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ONLINE -->
+
+    <div class="online-header">
+
+        <span class="online-title">
+            ONLINE USERS
+        </span>
+
+        <span
+            class="online-count"
+            id="userCount">
+
+            0
+
+        </span>
+
+    </div>
+
+
+
+    <!-- USERS -->
+
+    <div
+        class="user-list"
+        id="userList">
+
+        <!-- USERS WILL COME FROM JAVA SERVER -->
+
+    </div>
+
+
+
+    <!-- JOIN -->
+
+    <div class="join-section">
+
+        <button
+            class="join-btn"
+            id="joinBtn"
+            onclick="toggleJoin()">
+
+            <span id="joinIcon">
+                ↗
+            </span>
+
+            <span id="joinText">
+                Join
+            </span>
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     CHAT AREA
+====================================================== -->
+
+<main class="chat-area">
+
+
+    <!-- HEADER -->
+
+    <header class="chat-header">
+
+        <div class="room-info">
+
+            <div class="room-avatar">
+                C
+            </div>
+
+
+            <div>
+
+                <div class="room-name">
+                    Connector Room
+                </div>
+
+
+                <div class="room-status">
+
+                    <span
+                        class="status-dot"
+                        id="statusDot">
+                    </span>
+
+                    <span
+                        id="roomStatus">
+
+                        Disconnected
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                class="icon-btn"
+                title="Search">
+
+                ⌕
+
+            </button>
+
+
+            <button
+                class="icon-btn"
+                title="More">
+
+                ⋮
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         MESSAGES
+    ================================================== -->
+
+    <section
+        class="messages"
+        id="messages">
+
+
+        <!-- INITIAL WELCOME -->
+
+        <div
+            class="welcome"
+            id="welcome">
+
+            <div class="welcome-icon">
+                C
+            </div>
+
+            <h2>
+                Welcome to Connector
+            </h2>
+
+            <p>
+
+                Join the room to start
+                chatting with everyone
+                connected to this server.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TYPING -->
+
+    <div
+        class="typing"
+        id="typing">
+
+        <div class="typing-dots">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <span>
+            Someone is typing...
+        </span>
+
+    </div>
+
+
+
+    <!-- =================================================
+         COMPOSER
+    ================================================== -->
+
+    <footer class="composer">
+
+        <div class="composer-inner">
+
+
+            <button
+                class="composer-icon"
+                title="Attach">
+
+                +
+
+            </button>
+
+
+            <button
+                class="composer-icon"
+                title="Emoji">
+
+                ☺
+
+            </button>
+
+
+            <input
+                class="message-input"
+                id="messageInput"
+                type="text"
+                placeholder="Join the room to send a message..."
+                autocomplete="off"
+                disabled>
+
+
+            <button
+                class="send-btn"
+                id="sendBtn"
+                onclick="sendMessage()"
+                disabled>
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </footer>
+
+
+</main>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   USER + PORT
+========================================================= */
+
+const username =
+    localStorage.getItem("username") || "Prem";
+
+const port =
+    localStorage.getItem("port") || "7700";
+
+
+document.getElementById("myUsername").innerText =
+    username;
+
+document.getElementById("profileAvatar").innerText =
+    username.charAt(0).toUpperCase();
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let socket = null;
+
+let joined = false;
+
+let allUsers = [];
+
+
+/* =========================================================
+   JOIN / LEAVE
+========================================================= */
+
+function toggleJoin() {
+
+    if (joined) {
+
+        leaveRoom();
+
+    } else {
+
+        joinRoom();
+
+    }
+}
+
+
+/* =========================================================
+   JOIN ROOM
+========================================================= */
+
+function joinRoom() {
+
+    if (socket && socket.readyState === WebSocket.OPEN) {
+        return;
+    }
+
+
+    const wsUrl =
+        "ws://localhost:" +
+        port +
+        "/?username=" +
+        encodeURIComponent(username) +
+        "&room=" +
+        encodeURIComponent(port);
+
+
+    console.log(
+        "Connecting to:",
+        wsUrl
+    );
+
+
+    try {
+
+        socket =
+            new WebSocket(wsUrl);
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        showConnectionError();
+
+        return;
+    }
+
+
+    /* =====================================================
+       SOCKET OPEN
+    ===================================================== */
+
+    socket.onopen = function () {
+
+        console.log(
+            "WebSocket connected"
+        );
+
+
+        joined = true;
+
+
+        updateJoinButton();
+
+
+        enableComposer();
+
+
+        setRoomStatus(
+            "Connected • Port " + port,
+            true
+        );
+
+
+        removeWelcome();
+
+
+        addSystemMessage(
+            "You joined the room"
+        );
+    };
+
+
+    /* =====================================================
+       SOCKET MESSAGE
+    ===================================================== */
+
+    socket.onmessage = function (event) {
+
+        console.log(
+            "Server:",
+            event.data
+        );
+
+
+        try {
+
+            const data =
+                JSON.parse(
+                    event.data
+                );
+
+
+            handleServerMessage(
+                data
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Invalid server message:",
+                error
+            );
+        }
+    };
+
+
+    /* =====================================================
+       SOCKET CLOSE
+    ===================================================== */
+
+    socket.onclose = function () {
+
+        console.log(
+            "WebSocket disconnected"
+        );
+
+
+        joined = false;
+
+
+        updateJoinButton();
+
+
+        disableComposer();
+
+
+        setRoomStatus(
+            "Disconnected",
+            false
+        );
+
+
+        socket = null;
+    };
+
+
+    /* =====================================================
+       SOCKET ERROR
+    ===================================================== */
+
+    socket.onerror = function (error) {
+
+        console.error(
+            "WebSocket error:",
+            error
+        );
+
+
+        addSystemMessage(
+            "Unable to connect to chat server"
+        );
+    };
+}
+
+
+/* =========================================================
+   LEAVE ROOM
+========================================================= */
+
+function leaveRoom() {
+
+    if (!socket) {
+
+        joined = false;
+
+        updateJoinButton();
+
+        disableComposer();
+
+        setRoomStatus(
+            "Disconnected",
+            false
+        );
+
+        return;
+    }
+
+
+    if (
+        socket.readyState === WebSocket.OPEN
+    ) {
+
+        try {
+
+            socket.send(
+                JSON.stringify({
+                    type: "LEAVE"
+                })
+            );
+
+        } catch (error) {
+
+            console.error(error);
+        }
+    }
+
+
+    socket.close();
+
+
+    joined = false;
+
+
+    updateJoinButton();
+
+
+    disableComposer();
+
+
+    setRoomStatus(
+        "Disconnected",
+        false
+    );
+
+
+    addSystemMessage(
+        "You left the room"
+    );
+
+
+    allUsers = [];
+
+
+    renderUsers();
+}
+
+
+/* =========================================================
+   JOIN BUTTON UI
+========================================================= */
+
+function updateJoinButton() {
+
+    const button =
+        document.getElementById(
+            "joinBtn"
+        );
+
+
+    const text =
+        document.getElementById(
+            "joinText"
+        );
+
+
+    const icon =
+        document.getElementById(
+            "joinIcon"
+        );
+
+
+    if (joined) {
+
+        button.classList.add(
+            "leave"
+        );
+
+
+        text.innerText =
+            "Leave";
+
+
+        icon.innerText =
+            "↙";
+
+
+    } else {
+
+        button.classList.remove(
+            "leave"
+        );
+
+
+        text.innerText =
+            "Join";
+
+
+        icon.innerText =
+            "↗";
+    }
+}
+
+
+/* =========================================================
+   ENABLE COMPOSER
+========================================================= */
+
+function enableComposer() {
+
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
+
+
+    const send =
+        document.getElementById(
+            "sendBtn"
+        );
+
+
+    input.disabled = false;
+
+    send.disabled = false;
+
+
+    input.placeholder =
+        "Type a message...";
+
+
+    input.focus();
+}
+
+
+/* =========================================================
+   DISABLE COMPOSER
+========================================================= */
+
+function disableComposer() {
+
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
+
+
+    const send =
+        document.getElementById(
+            "sendBtn"
+        );
+
+
+    input.disabled = true;
+
+    send.disabled = true;
+
+
+    input.placeholder =
+        "Join the room to send a message...";
+}
+
+
+/* =========================================================
+   ROOM STATUS
+========================================================= */
+
+function setRoomStatus(
+    text,
+    online
+) {
+
+    document.getElementById(
+        "roomStatus"
+    ).innerText =
+        text;
+
+
+    const dot =
+        document.getElementById(
+            "statusDot"
+        );
+
+
+    if (online) {
+
+        dot.classList.add(
+            "online"
+        );
+
+    } else {
+
+        dot.classList.remove(
+            "online"
+        );
+    }
+}
+
+
+/* =========================================================
+   SERVER MESSAGE HANDLER
+========================================================= */
+
+function handleServerMessage(
+    data
+) {
+
+
+    /* =====================================================
+       CONNECTED
+    ===================================================== */
+
+    if (
+        data.type === "CONNECTED"
+    ) {
+
+        console.log(
+            "Connected as:",
+            data.username
+        );
+
+        return;
+    }
+
+
+    /* =====================================================
+       MESSAGE
+    ===================================================== */
+
+    if (
+        data.type === "MESSAGE"
+    ) {
+
+        const sender =
+            data.sender || "Unknown";
+
+
+        const text =
+            data.message || "";
+
+
+        const isMe =
+            sender === username;
+
+
+        addMessage(
+            sender,
+            text,
+            isMe
+        );
+
+
+        return;
+    }
+
+
+    /* =====================================================
+       USERS
+    ===================================================== */
+
+    if (
+        data.type === "USERS"
+    ) {
+
+        updateUsers(
+            data.users
+        );
+
+
+        return;
+    }
+
+
+    /* =====================================================
+       SYSTEM
+    ===================================================== */
+
+    if (
+        data.type === "SYSTEM"
+    ) {
+
+        addSystemMessage(
+            data.message
+        );
+
+
+        return;
+    }
+}
+
+
+/* =========================================================
+   SEND MESSAGE
+========================================================= */
+
+function sendMessage() {
+
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
+
+
+    const text =
+        input.value.trim();
+
+
+    if (
+        !text ||
+        !joined ||
+        !socket
+    ) {
+
+        return;
+    }
+
+
+    if (
+        socket.readyState !==
+        WebSocket.OPEN
+    ) {
+
+        return;
+    }
+
+
+    const message = {
+
+        type: "MESSAGE",
+
+        message: text
+    };
+
+
+    socket.send(
+        JSON.stringify(
+            message
+        )
+    );
+
+
+    input.value = "";
+
+    input.focus();
+}
+
+
+/* =========================================================
+   ENTER SEND
+========================================================= */
+
+document.getElementById(
+    "messageInput"
+).addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey
+        ) {
+
+            event.preventDefault();
+
+            sendMessage();
+        }
+    }
+);
+
+
+/* =========================================================
+   ADD MESSAGE
+========================================================= */
+
+function addMessage(
+    sender,
+    text,
+    isMe
+) {
+
+    const messages =
+        document.getElementById(
+            "messages"
+        );
+
+
+    const row =
+        document.createElement(
+            "div"
+        );
+
+
+    row.className =
+        "message-row " +
+        (
+            isMe
+                ? "right"
+                : "left"
+        );
+
+
+    const bubble =
+        document.createElement(
+            "div"
+        );
+
+
+    bubble.className =
+        "message-bubble";
+
+
+    /* =====================================================
+       OTHER USER NAME
+    ===================================================== */
+
+    if (!isMe) {
+
+        const senderElement =
+            document.createElement(
+                "div"
+            );
+
+
+        senderElement.className =
+            "sender";
+
+
+        senderElement.innerText =
+            sender;
+
+
+        bubble.appendChild(
+            senderElement
+        );
+    }
+
+
+    /* =====================================================
+       MESSAGE TEXT
+    ===================================================== */
+
+    const messageText =
+        document.createElement(
+            "div"
+        );
+
+
+    messageText.className =
+        "message-text";
+
+
+    messageText.innerText =
+        text;
+
+
+    bubble.appendChild(
+        messageText
+    );
+
+
+    /* =====================================================
+       TIME
+    ===================================================== */
+
+    const meta =
+        document.createElement(
+            "div"
+        );
+
+
+    meta.className =
+        "message-meta";
+
+
+    if (isMe) {
+
+        meta.innerText =
+            getTime() + "  ✓✓";
+
+    } else {
+
+        meta.innerText =
+            getTime();
+    }
+
+
+    bubble.appendChild(
+        meta
+    );
+
+
+    row.appendChild(
+        bubble
+    );
+
+
+    messages.appendChild(
+        row
+    );
+
+
+    scrollMessages();
+}
+
+
+/* =========================================================
+   SYSTEM MESSAGE
+========================================================= */
+
+function addSystemMessage(
+    text
+) {
+
+    const messages =
+        document.getElementById(
+            "messages"
+        );
+
+
+    const element =
+        document.createElement(
+            "div"
+        );
+
+
+    element.className =
+        "system-message";
+
+
+    element.innerText =
+        text;
+
+
+    messages.appendChild(
+        element
+    );
+
+
+    scrollMessages();
+}
+
+
+/* =========================================================
+   UPDATE USERS
+========================================================= */
+
+function updateUsers(
+    usersString
+) {
+
+    if (
+        !usersString ||
+        usersString.trim() === ""
+    ) {
+
+        allUsers = [];
+
+        renderUsers();
+
+        return;
+    }
+
+
+    allUsers =
+        usersString
+            .split(",")
+            .map(
+                user =>
+                    user.trim()
+            )
+            .filter(
+                user =>
+                    user.length > 0
+            );
+
+
+    /*
+     * Remove duplicate usernames
+     */
+
+    allUsers =
+        [...new Set(allUsers)];
+
+
+    renderUsers();
+}
+
+
+/* =========================================================
+   RENDER USERS
+========================================================= */
+
+function renderUsers() {
+
+    const list =
+        document.getElementById(
+            "userList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    const search =
+        document.getElementById(
+            "searchUser"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const filtered =
+        allUsers.filter(
+            user =>
+                user
+                    .toLowerCase()
+                    .includes(search)
+        );
+
+
+    filtered.forEach(
+        function(user) {
+
+            const element =
+                document.createElement(
+                    "div"
+                );
+
+
+            element.className =
+                "user";
+
+
+            const avatar =
+                document.createElement(
+                    "div"
+                );
+
+
+            avatar.className =
+                "user-avatar";
+
+
+            avatar.innerText =
+                user
+                    .charAt(0)
+                    .toUpperCase();
+
+
+            const info =
+                document.createElement(
+                    "div"
+                );
+
+
+            info.className =
+                "user-info";
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+
+            name.className =
+                "user-name";
+
+
+            name.innerText =
+                user;
+
+
+            const status =
+                document.createElement(
+                    "span"
+                );
+
+
+            status.className =
+                "user-status";
+
+
+            status.innerText =
+                user === username
+                    ? "You • Online"
+                    : "Online";
+
+
+            info.appendChild(
+                name
+            );
+
+
+            info.appendChild(
+                status
+            );
+
+
+            element.appendChild(
+                avatar
+            );
+
+
+            element.appendChild(
+                info
+            );
+
+
+            list.appendChild(
+                element
+            );
+        }
+    );
+
+
+    document.getElementById(
+        "userCount"
+    ).innerText =
+        allUsers.length;
+}
+
+
+/* =========================================================
+   SEARCH USERS
+========================================================= */
+
+function searchUsers() {
+
+    renderUsers();
+}
+
+
+/* =========================================================
+   TIME
+========================================================= */
+
+function getTime() {
+
+    return new Date()
+        .toLocaleTimeString(
+            [],
+            {
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
+}
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+function scrollMessages() {
+
+    const messages =
+        document.getElementById(
+            "messages"
+        );
+
+
+    messages.scrollTop =
+        messages.scrollHeight;
+}
+
+
+/* =========================================================
+   REMOVE WELCOME
+========================================================= */
+
+function removeWelcome() {
+
+    const welcome =
+        document.getElementById(
+            "welcome"
+        );
+
+
+    if (welcome) {
+
+        welcome.remove();
+    }
+}
+
+
+/* =========================================================
+   CONNECTION ERROR
+========================================================= */
+
+function showConnectionError() {
+
+    setRoomStatus(
+        "Connection failed",
+        false
+    );
+
+
+    addSystemMessage(
+        "Could not connect to server on port " +
+        port
+    );
+}
+
+
+/* =========================================================
+   THEME
+========================================================= */
+
+function toggleTheme() {
+
+    document.body.classList.toggle(
+        "dark"
+    );
+
+
+    const button =
+        document.querySelector(
+            ".profile-header .icon-btn"
+        );
+
+
+    if (
+        document.body.classList.contains(
+            "dark"
+        )
+    ) {
+
+        button.innerText =
+            "☾";
+
+    } else {
+
+        button.innerText =
+            "☀";
+    }
+}
+
+
+/* =========================================================
+   INITIAL STATE
+========================================================= */
+
+updateJoinButton();
+
+disableComposer();
+
+setRoomStatus(
+    "Disconnected",
+    false
+);
+
+renderUsers();
+
+</script>
+
+</body>
+
+</html>

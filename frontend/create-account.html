@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Connector - Create Account</title>
+
+
+    <!-- ================================
+         CSS
+    ================================= -->
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #eef7ff;
+
+            color: #172b3a;
+
+        }
+
+
+        /* ================================
+           MAIN PAGE
+        ================================= */
+
+        .signup-page {
+
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+        }
+
+
+        /* ================================
+           LEFT SIDE
+        ================================= */
+
+        .signup-intro {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #dff1ff,
+                    #c5e5ff
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 60px;
+
+        }
+
+
+        .signup-intro-content {
+
+            width: 500px;
+
+            max-width: 100%;
+
+        }
+
+
+        /* BRAND */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+        }
+
+
+        .brand-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 13px;
+
+            background: #318fe8;
+
+            color: white;
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 21px;
+
+            box-shadow:
+                0 8px 20px
+                rgba(49,143,232,0.25);
+
+        }
+
+
+        /* LEFT CONTENT */
+
+        .signup-message {
+
+            margin-top: 110px;
+
+        }
+
+
+        .small-title {
+
+            color: #318fe8;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .signup-message h1 {
+
+            font-size: 47px;
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+
+            margin-top: 15px;
+
+        }
+
+
+        .signup-message h1 span {
+
+            color: #318fe8;
+
+        }
+
+
+        .signup-message > p {
+
+            color: #607789;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            max-width: 430px;
+
+            margin-top: 20px;
+
+        }
+
+
+        /* ================================
+           POINTS
+        ================================= */
+
+        .signup-points {
+
+            margin-top: 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 17px;
+
+        }
+
+
+        .signup-point {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #40596b;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+
+        .point-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            border-radius: 10px;
+
+            background: white;
+
+            color: #318fe8;
+
+            display: grid;
+
+            place-items: center;
+
+            font-weight: bold;
+
+        }
+
+
+        /* ================================
+           RIGHT SIDE
+        ================================= */
+
+        .signup-section {
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 40px;
+
+        }
+
+
+        .signup-container {
+
+            width: 410px;
+
+            max-width: 100%;
+
+        }
+
+
+        /* HEADER */
+
+        .signup-header {
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .welcome {
+
+            color: #318fe8;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .signup-header h2 {
+
+            color: #172b3a;
+
+            font-size: 27px;
+
+            margin-top: 9px;
+
+        }
+
+
+        .signup-header p {
+
+            color: #7a8c9b;
+
+            font-size: 12px;
+
+            margin-top: 8px;
+
+        }
+
+
+        /* ================================
+           NAME ROW
+        ================================= */
+
+        .name-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+        }
+
+
+        /* ================================
+           FORM
+        ================================= */
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            color: #334b5d;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        /* ================================
+           INPUT
+        ================================= */
+
+        .input-wrapper {
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            border: 1px solid #d7e5ef;
+
+            background: #f9fcff;
+
+            border-radius: 10px;
+
+            padding: 0 13px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .input-wrapper:focus-within {
+
+            border-color: #318fe8;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(49,143,232,0.08);
+
+        }
+
+
+        .input-icon {
+
+            color: #8ba0b0;
+
+            margin-right: 9px;
+
+            font-size: 12px;
+
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            height: 100%;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            color: #172b3a;
+
+            font-size: 11px;
+
+        }
+
+
+        .input-wrapper input::placeholder {
+
+            color: #9caeba;
+
+        }
+
+
+        /* PASSWORD SHOW */
+
+        .show-password {
+
+            border: none;
+
+            background: transparent;
+
+            color: #318fe8;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+        }
+
+
+        /* ================================
+           PASSWORD INFO
+        ================================= */
+
+        .password-info {
+
+            color: #8a9ba8;
+
+            font-size: 9px;
+
+            margin-top: -5px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .password-info span {
+
+            color: #318fe8;
+
+            margin-right: 5px;
+
+        }
+
+
+        /* ================================
+           TERMS
+        ================================= */
+
+        .terms-check {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 8px;
+
+            color: #7a8c9b;
+
+            font-size: 9px;
+
+            line-height: 1.5;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .terms-check input {
+
+            margin-top: 2px;
+
+            accent-color: #318fe8;
+
+        }
+
+
+        .terms-check a {
+
+            color: #318fe8;
+
+            text-decoration: none;
+
+        }
+
+
+        /* ================================
+           CREATE BUTTON
+        ================================= */
+
+        .create-button {
+
+            width: 100%;
+
+            height: 49px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #318fe8;
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 18px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .create-button:hover {
+
+            background: #227ed1;
+
+            transform:
+                translateY(-1px);
+
+        }
+
+
+        /* MESSAGE */
+
+        .signup-message-text {
+
+            min-height: 15px;
+
+            text-align: center;
+
+            color: #e05a5a;
+
+            font-size: 10px;
+
+            margin-top: 8px;
+
+        }
+
+
+        /* ================================
+           LOGIN LINK
+        ================================= */
+
+        .already-account {
+
+            text-align: center;
+
+            color: #7b8d9b;
+
+            font-size: 10px;
+
+            margin-top: 22px;
+
+        }
+
+
+        .already-account a {
+
+            color: #318fe8;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            margin-left: 4px;
+
+        }
+
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media (max-width: 850px) {
+
+            .signup-page {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .signup-intro {
+
+                display: none;
+
+            }
+
+
+            .signup-section {
+
+                min-height: 100vh;
+
+                padding: 25px;
+
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .name-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+
+            }
+
+
+            .signup-section {
+
+                padding: 20px;
+
+            }
+
+
+            .signup-header h2 {
+
+                font-size: 24px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================
+         MAIN
+    ================================= -->
+
+    <main class="signup-page">
+
+
+        <!-- =================================
+             LEFT SECTION
+        ================================= -->
+
+        <section class="signup-intro">
+
+            <div class="signup-intro-content">
+
+
+                <!-- BRAND -->
+
+                <div class="brand">
+
+                    <div class="brand-icon">
+                        ✦
+                    </div>
+
+                    <span>
+                        Connector
+                    </span>
+
+                </div>
+
+
+                <!-- INTRO -->
+
+                <div class="signup-message">
+
+                    <span class="small-title">
+                        JOIN CONNECTOR
+                    </span>
+
+                    <h1>
+
+                        Your conversations
+                        <br>
+
+                        <span>
+                            start here.
+                        </span>
+
+                    </h1>
+
+                    <p>
+
+                        Create your account and
+                        connect with the people
+                        who matter to you.
+
+                    </p>
+
+                </div>
+
+
+                <!-- FEATURES -->
+
+                <div class="signup-points">
+
+
+                    <div class="signup-point">
+
+                        <div class="point-icon">
+                            ✓
+                        </div>
+
+                        <span>
+                            Simple and secure account
+                        </span>
+
+                    </div>
+
+
+                    <div class="signup-point">
+
+                        <div class="point-icon">
+                            ⚡
+                        </div>
+
+                        <span>
+                            Fast and easy communication
+                        </span>
+
+                    </div>
+
+
+                    <div class="signup-point">
+
+                        <div class="point-icon">
+                            ✓
+                        </div>
+
+                        <span>
+                            Connect with your contacts
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             RIGHT SECTION
+        ================================= -->
+
+        <section class="signup-section">
+
+            <div class="signup-container">
+
+
+                <!-- HEADER -->
+
+                <div class="signup-header">
+
+                    <span class="welcome">
+                        CREATE ACCOUNT
+                    </span>
+
+                    <h2>
+                        Create your account
+                    </h2>
+
+                    <p>
+                        Enter your details to get started.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================
+                     FORM
+                ================================= -->
+
+                <form id="signupForm">
+
+
+                    <!-- FIRST + LAST NAME -->
+
+                    <div class="name-row">
+
+
+                        <div class="form-group">
+
+                            <label for="firstName">
+                                First name
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    👤
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="firstName"
+                                    placeholder="First name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="lastName">
+                                Last name
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    👤
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="lastName"
+                                    placeholder="Last name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                @
+                            </span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CREATE PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="createPassword">
+                            Create password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                •
+                            </span>
+
+                            <input
+                                type="password"
+                                id="createPassword"
+                                placeholder="Create a password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="showCreatePassword">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                •
+                            </span>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="showConfirmPassword">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PASSWORD INFO -->
+
+                    <div class="password-info">
+
+                        <span>●</span>
+
+                        Use at least 8 characters
+
+                    </div>
+
+
+
+                    <!-- TERMS -->
+
+                    <label class="terms-check">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required>
+
+                        <span>
+
+                            I agree to the
+                            <a href="#">
+                                Terms
+                            </a>
+                            and
+                            <a href="#">
+                                Privacy Policy
+                            </a>.
+
+                        </span>
+
+                    </label>
+
+
+
+                    <!-- CREATE ACCOUNT -->
+
+                    <button
+                        type="submit"
+                        class="create-button">
+
+                        <span>
+                            Create account
+                        </span>
+
+                        <span>
+                            →
+                        </span>
+
+                    </button>
+
+
+                    <p
+                        id="signupMessage"
+                        class="signup-message-text">
+                    </p>
+
+
+                </form>
+
+
+
+                <!-- LOGIN -->
+
+                <div class="already-account">
+
+                    <span>
+                        Already have an account?
+                    </span>
+
+                    <a href="login.html">
+                        Sign in
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+
+        /* ================================
+           SHOW / HIDE PASSWORD
+        ================================= */
+
+        function passwordToggle(
+            inputId,
+            buttonId
+        ) {
+
+            const input =
+                document.getElementById(
+                    inputId
+                );
+
+            const button =
+                document.getElementById(
+                    buttonId
+                );
+
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        input.type === "password"
+                    ) {
+
+                        input.type = "text";
+
+                        button.textContent =
+                            "Hide";
+
+                    }
+
+                    else {
+
+                        input.type = "password";
+
+                        button.textContent =
+                            "Show";
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        passwordToggle(
+            "createPassword",
+            "showCreatePassword"
+        );
+
+
+        passwordToggle(
+            "confirmPassword",
+            "showConfirmPassword"
+        );
+
+
+
+        /* ================================
+           CREATE ACCOUNT
+        ================================= */
+
+        const signupForm =
+            document.getElementById(
+                "signupForm"
+            );
+
+
+        signupForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                const firstName =
+                    document
+                        .getElementById(
+                            "firstName"
+                        )
+                        .value
+                        .trim();
+
+
+                const lastName =
+                    document
+                        .getElementById(
+                            "lastName"
+                        )
+                        .value
+                        .trim();
+
+
+                const email =
+                    document
+                        .getElementById(
+                            "email"
+                        )
+                        .value
+                        .trim();
+
+
+                const password =
+                    document
+                        .getElementById(
+                            "createPassword"
+                        )
+                        .value;
+
+
+                const confirmPassword =
+                    document
+                        .getElementById(
+                            "confirmPassword"
+                        )
+                        .value;
+
+
+                const message =
+                    document.getElementById(
+                        "signupMessage"
+                    );
+
+
+                /* ================================
+                   PASSWORD LENGTH
+                ================================= */
+
+                if (
+                    password.length < 8
+                ) {
+
+                    message.style.color =
+                        "#e05a5a";
+
+                    message.textContent =
+                        "Password must contain at least 8 characters.";
+
+                    return;
+
+                }
+
+
+                /* ================================
+                   PASSWORD MATCH
+                ================================= */
+
+                if (
+                    password !==
+                    confirmPassword
+                ) {
+
+                    message.style.color =
+                        "#e05a5a";
+
+                    message.textContent =
+                        "Passwords do not match.";
+
+                    return;
+
+                }
+
+
+                /* ================================
+                   SEND DATA TO JAVA SERVER
+                ================================= */
+
+                message.style.color =
+                    "#318fe8";
+
+                message.textContent =
+                    "Creating account...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "http://localhost:8080/register",
+                            {
+
+                                method: "POST",
+
+                                headers: {
+
+                                    "Content-Type":
+                                        "application/x-www-form-urlencoded"
+
+                                },
+
+                                body:
+                                    new URLSearchParams({
+
+                                        firstname:
+                                            firstName,
+
+                                        lastname:
+                                            lastName,
+
+                                        email:
+                                            email,
+
+                                        password:
+                                            password
+
+                                    })
+
+                            }
+                        );
+
+
+                    const result =
+                        await response.text();
+
+
+                    /* ================================
+                       SERVER RESPONSE
+                    ================================= */
+
+                    if (response.ok) {
+
+                        message.style.color =
+                            "#318fe8";
+
+                        message.textContent =
+                            result;
+
+                        /*
+                         * Clear form after
+                         * successful account creation
+                         */
+
+                        signupForm.reset();
+
+                    }
+
+                    else {
+
+                        message.style.color =
+                            "#e05a5a";
+
+                        message.textContent =
+                            result;
+
+                    }
+
+
+                }
+
+                catch (error) {
+
+                    console.error(error);
+
+                    message.style.color =
+                        "#e05a5a";
+
+                    message.textContent =
+                        "Unable to connect to server.";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

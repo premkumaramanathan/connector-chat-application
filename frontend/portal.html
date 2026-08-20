@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Connector | Server Access</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   THEME VARIABLES
+===================================================== */
+
+:root {
+
+    --bg: #f4f6f4;
+    --card: #ffffff;
+    --input: #f8faf8;
+    --border: #dedede;
+
+    --text: #111111;
+    --muted: #707570;
+
+    --accent: #00a94f;
+    --accent-hover: #008e42;
+
+    --soft: #ecfaf2;
+}
+
+
+body.dark {
+
+    --bg: #050706;
+    --card: #101312;
+    --input: #0b0e0d;
+    --border: #292e2b;
+
+    --text: #ffffff;
+    --muted: #8d9490;
+
+    --accent: #00e676;
+    --accent-hover: #00c968;
+
+    --soft: #0d291b;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body {
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+
+    padding: 30px 15px;
+
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background {
+
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: -1;
+
+}
+
+
+.circle {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(5px);
+
+}
+
+
+.circle.one {
+
+    width: 450px;
+    height: 450px;
+
+    background: #dff8ea;
+
+    top: -250px;
+    left: -180px;
+
+}
+
+
+.circle.two {
+
+    width: 400px;
+    height: 400px;
+
+    background: #e7efff;
+
+    right: -180px;
+    bottom: -210px;
+
+}
+
+
+body.dark .circle.one {
+
+    background: #06331e;
+
+}
+
+
+body.dark .circle.two {
+
+    background: #101e32;
+
+}
+
+
+/* =====================================================
+   THEME BUTTON
+===================================================== */
+
+.theme-toggle {
+
+    position: fixed;
+
+    top: 20px;
+    right: 22px;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border);
+
+    background: var(--card);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.08);
+
+    transition: .25s;
+
+    z-index: 20;
+
+}
+
+
+.theme-toggle:hover {
+
+    border-color: var(--accent);
+
+    transform: scale(1.07);
+
+}
+
+
+/* =====================================================
+   MAIN CARD
+===================================================== */
+
+.container {
+
+    width: 520px;
+
+    max-width: 100%;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 28px;
+
+    padding: 46px;
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.12);
+
+    transition:
+        background .3s,
+        border .3s;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 42px;
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.logo {
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 16px;
+
+    background: var(--accent);
+
+    color: #001408;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+
+    font-weight: 900;
+
+}
+
+
+.brand-name {
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+}
+
+
+.secure {
+
+    padding: 9px 13px;
+
+    border-radius: 20px;
+
+    background: var(--soft);
+
+    color: var(--accent);
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.small-title {
+
+    color: var(--accent);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 9px;
+
+}
+
+
+h1 {
+
+    font-size: 33px;
+
+    line-height: 1.15;
+
+    letter-spacing: -1.5px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.description {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+
+    max-width: 420px;
+
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form {
+
+    width: 100%;
+
+}
+
+
+/* =====================================================
+   FIELD
+===================================================== */
+
+.field {
+
+    width: 100%;
+
+    margin-bottom: 19px;
+
+}
+
+
+.field label {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: .8px;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.input-box {
+
+    width: 100%;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    background: var(--input);
+
+    transition: .2s;
+
+}
+
+
+.input-box:focus-within {
+
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(0,169,79,.08);
+
+}
+
+
+.icon {
+
+    width: 22px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    flex-shrink: 0;
+
+}
+
+
+.input {
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+}
+
+
+.input::placeholder {
+
+    color: #8c918e;
+
+}
+
+
+/* =====================================================
+   PORT + PROTOCOL
+===================================================== */
+
+.connection-row {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 140px;
+
+    gap: 14px;
+
+}
+
+
+.select-box {
+
+    width: 100%;
+
+    height: 55px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    background: var(--input);
+
+    color: var(--text);
+
+    padding: 0 14px;
+
+    outline: none;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+}
+
+
+.select-box:focus {
+
+    border-color: var(--accent);
+
+}
+
+
+/* =====================================================
+   CONNECT BUTTON
+===================================================== */
+
+.connect-button {
+
+    width: 100%;
+
+    height: 58px;
+
+    margin-top: 4px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: var(--accent);
+
+    color: #001408;
+
+    padding: 0 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: .25s;
+
+}
+
+
+.connect-button:hover {
+
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px
+        rgba(0,169,79,.20);
+
+}
+
+
+.connect-button:active {
+
+    transform: translateY(0);
+
+}
+
+
+.connect-button:disabled {
+
+    opacity: .6;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+.arrow {
+
+    font-size: 20px;
+
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+#message {
+
+    min-height: 17px;
+
+    margin-top: 11px;
+
+    text-align: center;
+
+    font-size: 10px;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+
+    width: 100%;
+
+    margin-top: 27px;
+
+    padding-top: 21px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    line-height: 1.9;
+
+}
+
+
+.footer span {
+
+    color: var(--accent);
+
+    font-weight: 800;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:560px) {
+
+    body {
+
+        padding: 20px 12px;
+
+    }
+
+
+    .container {
+
+        padding: 32px 23px;
+
+        border-radius: 23px;
+
+    }
+
+
+    .header {
+
+        margin-bottom: 34px;
+
+    }
+
+
+    .logo {
+
+        width: 50px;
+        height: 50px;
+
+        font-size: 22px;
+
+    }
+
+
+    .brand-name {
+
+        font-size: 18px;
+
+    }
+
+
+    .secure {
+
+        display: none;
+
+    }
+
+
+    h1 {
+
+        font-size: 28px;
+
+    }
+
+
+    .connection-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+    }
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="circle one"></div>
+
+    <div class="circle two"></div>
+
+</div>
+
+
+<!-- =====================================================
+     THEME
+===================================================== -->
+
+<button
+    class="theme-toggle"
+    id="themeToggle"
+    title="Toggle theme">
+
+    🌙
+
+</button>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="brand">
+
+            <div class="logo">
+                C
+            </div>
+
+            <div class="brand-name">
+                CONNECTOR
+            </div>
+
+        </div>
+
+
+        <div class="secure">
+            • SECURE
+        </div>
+
+    </div>
+
+
+
+    <!-- TITLE -->
+
+    <div class="small-title">
+        SERVER ACCESS
+    </div>
+
+
+    <h1>
+        Connect to a Server
+    </h1>
+
+
+    <p class="description">
+
+        Enter your identity and server details
+        to join a private communication network.
+
+    </p>
+
+
+
+    <!-- FORM -->
+
+    <div class="form">
+
+
+        <!-- USERNAME -->
+
+        <div class="field">
+
+            <label>
+                USERNAME
+            </label>
+
+            <div class="input-box">
+
+                <span class="icon">
+                    @
+                </span>
+
+                <input
+                    class="input"
+                    id="username"
+                    type="text"
+                    maxlength="20"
+                    placeholder="Enter your username"
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SERVER NAME -->
+
+        <div class="field">
+
+            <label>
+                SERVER NAME
+            </label>
+
+            <div class="input-box">
+
+                <span class="icon">
+                    ◈
+                </span>
+
+                <input
+                    class="input"
+                    id="serverName"
+                    type="text"
+                    placeholder="Example: College Server"
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SERVER ADDRESS -->
+
+        <div class="field">
+
+            <label>
+                SERVER ADDRESS
+            </label>
+
+            <div class="input-box">
+
+                <span class="icon">
+                    ⌁
+                </span>
+
+                <input
+                    class="input"
+                    id="serverAddress"
+                    type="text"
+                    value="localhost"
+                    placeholder="localhost"
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PORT + PROTOCOL -->
+
+        <div class="connection-row">
+
+
+            <!-- PORT -->
+
+            <div class="field">
+
+                <label>
+                    PORT
+                </label>
+
+                <div class="input-box">
+
+                    <span class="icon">
+                        #
+                    </span>
+
+                    <input
+                        class="input"
+                        id="port"
+                        type="number"
+                        value="8080"
+                        min="1"
+                        max="65535"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROTOCOL -->
+
+            <div class="field">
+
+                <label>
+                    PROTOCOL
+                </label>
+
+                <select
+                    class="select-box"
+                    id="protocol">
+
+                    <option value="TCP">
+                        TCP
+                    </option>
+
+                </select>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- CONNECT -->
+
+        <button
+            class="connect-button"
+            id="connectButton">
+
+            <span>
+                CONNECT TO SERVER
+            </span>
+
+            <span class="arrow">
+                →
+            </span>
+
+        </button>
+
+
+        <div id="message"></div>
+
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Logged in as
+
+        <span id="loggedUser">
+            User
+        </span>
+
+        <br>
+
+        Connector Secure Communication
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const themeToggle =
+    document.getElementById("themeToggle");
+
+const connectButton =
+    document.getElementById("connectButton");
+
+const message =
+    document.getElementById("message");
+
+const usernameInput =
+    document.getElementById("username");
+
+const serverNameInput =
+    document.getElementById("serverName");
+
+const addressInput =
+    document.getElementById("serverAddress");
+
+const portInput =
+    document.getElementById("port");
+
+const protocolInput =
+    document.getElementById("protocol");
+
+
+/* =====================================================
+   LOGIN USER
+===================================================== */
+
+const loggedUser =
+    localStorage.getItem("loggedUser");
+
+
+if (loggedUser) {
+
+    document.getElementById(
+        "loggedUser"
+    ).textContent = loggedUser;
+
+}
+
+
+/* =====================================================
+   LOAD PREVIOUS USERNAME
+===================================================== */
+
+const savedUsername =
+    localStorage.getItem(
+        "connectorUsername"
+    );
+
+
+if (savedUsername) {
+
+    usernameInput.value =
+        savedUsername;
+
+}
+
+
+/* =====================================================
+   THEME LOAD
+===================================================== */
+
+const savedTheme =
+    localStorage.getItem(
+        "connectorTheme"
+    );
+
+
+if (savedTheme === "dark") {
+
+    document.body.classList.add("dark");
+
+    themeToggle.textContent = "☀️";
+
+}
+
+else {
+
+    themeToggle.textContent = "🌙";
+
+}
+
+
+/* =====================================================
+   THEME TOGGLE
+===================================================== */
+
+themeToggle.addEventListener(
+    "click",
+    function() {
+
+        document.body.classList.toggle("dark");
+
+
+        if (
+            document.body.classList.contains("dark")
+        ) {
+
+            localStorage.setItem(
+                "connectorTheme",
+                "dark"
+            );
+
+            themeToggle.textContent = "☀️";
+
+        }
+
+        else {
+
+            localStorage.setItem(
+                "connectorTheme",
+                "light"
+            );
+
+            themeToggle.textContent = "🌙";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   CONNECT
+===================================================== */
+
+connectButton.addEventListener(
+    "click",
+    function() {
+
+
+        const username =
+            usernameInput.value.trim();
+
+        const serverName =
+            serverNameInput.value.trim();
+
+        const address =
+            addressInput.value.trim();
+
+        const port =
+            portInput.value.trim();
+
+        const protocol =
+            protocolInput.value;
+
+
+        /* ================================================
+           VALIDATION
+        ================================================ */
+
+        if (!username) {
+
+            showError(
+                "Please enter your username."
+            );
+
+            usernameInput.focus();
+
+            return;
+
+        }
+
+
+        if (username.length < 3) {
+
+            showError(
+                "Username must contain at least 3 characters."
+            );
+
+            usernameInput.focus();
+
+            return;
+
+        }
+
+
+        if (!serverName) {
+
+            showError(
+                "Please enter server name."
+            );
+
+            serverNameInput.focus();
+
+            return;
+
+        }
+
+
+        if (!address) {
+
+            showError(
+                "Please enter server address."
+            );
+
+            addressInput.focus();
+
+            return;
+
+        }
+
+
+        if (!port) {
+
+            showError(
+                "Please enter server port."
+            );
+
+            portInput.focus();
+
+            return;
+
+        }
+
+
+        const portNumber =
+            Number(port);
+
+
+        if (
+            portNumber < 1 ||
+            portNumber > 65535
+        ) {
+
+            showError(
+                "Port must be between 1 and 65535."
+            );
+
+            portInput.focus();
+
+            return;
+
+        }
+
+
+        /* ================================================
+           CONNECTING
+        ================================================ */
+
+        message.style.color =
+            "var(--accent)";
+
+        message.textContent =
+            "Connecting to server...";
+
+
+        connectButton.disabled =
+            true;
+
+
+        connectButton.innerHTML = `
+
+            <span>
+                CONNECTING...
+            </span>
+
+            <span>
+                •••
+            </span>
+
+        `;
+
+
+        /* ================================================
+           SAVE SESSION
+        ================================================ */
+
+        localStorage.setItem(
+            "connectorUsername",
+            username
+        );
+
+        localStorage.setItem(
+            "connectorServerName",
+            serverName
+        );
+
+        localStorage.setItem(
+            "connectorServerAddress",
+            address
+        );
+
+        localStorage.setItem(
+            "connectorServerPort",
+            port
+        );
+
+        localStorage.setItem(
+            "connectorProtocol",
+            protocol
+        );
+
+
+        /* ================================================
+           TEMPORARY SUCCESS
+        ================================================ */
+
+        setTimeout(
+            function() {
+
+                message.style.color =
+                    "var(--accent)";
+
+                message.textContent =
+                    "Server details accepted.";
+
+
+                connectButton.innerHTML = `
+
+                    <span>
+                        SERVER CONNECTED
+                    </span>
+
+                    <span>
+                        ✓
+                    </span>
+
+                `;
+
+
+                /* ========================================
+                   NEXT PAGE
+                ======================================== */
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            "chat.html";
+
+                    },
+                    700
+                );
+
+
+            },
+            900
+        );
+
+    }
+);
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+function showError(text) {
+
+    message.style.color =
+        "#dc4545";
+
+    message.textContent =
+        text;
+
+}
+
+
+/* =====================================================
+   ENTER KEY
+===================================================== */
+
+document
+    .querySelectorAll(".input")
+    .forEach(
+        function(input) {
+
+            input.addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        connectButton.click();
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>
